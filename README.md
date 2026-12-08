@@ -18,7 +18,12 @@ where RAG works better than fine-tuning, because updating knowledge does not req
 the model. In banking, answer reliability (traceability, governance, human intervention) also
 matters as much as the automation itself.
 
-The code, documents and sample data are written in Portuguese.
+The code, sample data and most documents are written in Portuguese. These key documents are also
+available in English:
+
+- [ADR-001: RAG vs. fine-tuning](etapa2-arquitetura-rag/adr_rag_vs_finetuning.en.md)
+- [Multi-agent protocols and decisions](etapa4-multiagente/protocolos_decisoes.en.md)
+- [Ethical principles and compliance](etapa1-governanca/principios_eticos_conformidade.en.md)
 
 ## Repository structure
 
