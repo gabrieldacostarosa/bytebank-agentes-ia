@@ -1,0 +1,14 @@
+flowchart TD
+    A[("Fonte de dados\npoliticas_bytebank.csv")] --> B["Carregamento de documentos\n(page_content + metadata)"]
+    B --> C["Chunking\nRecursiveCharacterTextSplitter\nparágrafos/sentenças, size=500"]
+    C --> D["Overlapping\nchunk_overlap=100"]
+    D --> E["Geração de embeddings\nopen-source multilíngue\n(dados bancários sensíveis)"]
+    E --> F[("Vector Store\nChromaDB, persistência local")]
+    F --> G["Retriever\nsimilarity search, k=8"]
+    G --> H["Re-ranking\nLLM atribui score de relevância\nseleciona top 4"]
+    H --> I["Geração de resposta\nLLM (GPT-4o-mini / Gemini)"]
+    I --> J[("Retorno ao usuário\n+ source_documents\npara rastreabilidade")]
+
+    style A fill:#eee
+    style F fill:#eee
+    style J fill:#eee

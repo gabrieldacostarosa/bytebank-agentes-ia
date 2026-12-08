@@ -1,0 +1,13 @@
+langchain
+langchain-community
+langchain-chroma
+langchain-huggingface
+chromadb
+sentence-transformers
+pydantic
+pandas
+langchain-text-splitters
+langgraph
+gradio
+langchain-google-genai
+langchain-openai

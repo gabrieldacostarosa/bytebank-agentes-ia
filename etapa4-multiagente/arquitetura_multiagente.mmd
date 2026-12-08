@@ -1,0 +1,27 @@
+flowchart TD
+    U["Front-end\n(Streamlit/Gradio)"] --> BFA["BFA (Backend for Agents)\nSupervisor/Roteador\n(classifica intenção)"]
+
+    BFA -->|A2A| A1["Agente conta_corrente"]
+    BFA -->|A2A| A2["Agente cartao_credito"]
+    BFA -->|A2A| A3["Agente suporte"]
+
+    CAT[("Catálogo de Agentes\nAgent Cards: nome, descrição,\nURL, skills, versão")] -. consulta .- BFA
+
+    A1 --> MCP
+    A2 --> MCP
+    A3 --> MCP
+
+    subgraph MCP["Servidor MCP"]
+        T["Ferramentas (mutações)\ncriar_conta, solicitar_cartao"]
+        R["Recursos (leitura)\nconsultar_saldo, consultar_fatura"]
+        P["Prompts"]
+    end
+
+    A2 -->|valor acima do limite| HIL1["Human-in-the-Loop\nAprovação de crédito"]
+    A3 -->|contestação de fraude| HIL2["Human-in-the-Loop\nContestação de fraude"]
+
+    HIL1 -. snapshot para depuração .- SNAP[("Snapshots\ninterrupt_before")]
+    HIL2 -. snapshot para depuração .- SNAP
+
+    style CAT fill:#eee
+    style SNAP fill:#eee

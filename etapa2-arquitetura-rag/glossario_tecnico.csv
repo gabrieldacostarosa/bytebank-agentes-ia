@@ -1,0 +1,16 @@
+Termo,Definição,Exemplo no contexto Bytebank
+Embedding,Representação vetorial numérica de um texto que captura seu significado semântico,"O chunk 'TEDs possuem limite de 5 gratuitas por mês' vira um vetor de centenas de dimensões usado para busca por significado"
+Chunk,Fragmento de um documento maior criado para caber no contexto de busca/geração,"Cada linha do CSV de políticas pode virar um ou mais chunks de até 500 caracteres"
+Overlap,Sobreposição de caracteres entre chunks consecutivos para preservar contexto nas fronteiras,"Um overlap de 100 caracteres garante que a frase sobre anuidade do cartão Gold não seja cortada ao meio entre dois chunks"
+Vector store,Banco de dados especializado em armazenar e buscar embeddings por similaridade,ChromaDB armazena os embeddings de todas as políticas do Bytebank com persistência local
+Retriever,Componente que busca os documentos mais relevantes no vector store para uma pergunta,"Para 'qual o limite do Pix à noite?', o retriever busca e retorna o chunk do id 32"
+Similaridade de cosseno,Métrica que mede o ângulo entre dois vetores para indicar o quão semelhantes são,Usada para comparar o embedding da pergunta do cliente com os embeddings dos chunks de política
+Distância euclidiana,Métrica que mede a distância em linha reta entre dois pontos no espaço vetorial,"Alternativa à similaridade de cosseno; menos usada em NLP porque é sensível à magnitude do vetor, não só à direção"
+Re-ranking,Reordenação dos resultados recuperados usando um critério mais refinado que a busca inicial,Um LLM reavalia os 8 chunks recuperados e seleciona os 4 mais relevantes para a pergunta sobre fatura do cartão
+Metadados,Informações estruturadas associadas a um chunk além do texto em si,"Cada chunk carrega dominio='cartao_credito', secao='anuidade', nivel_acesso='publico'"
+Token,"Unidade mínima de texto processada pelo modelo (palavra, subpalavra ou caractere)",A pergunta 'Qual a anuidade do cartão Platinum?' é quebrada em tokens antes de ser enviada ao LLM
+Softmax,Função que converte um vetor de números em uma distribuição de probabilidade,Usada internamente pelo LLM para decidir a próxima palavra mais provável ao gerar a resposta
+ANN (Approximate Nearest Neighbors),Algoritmo que busca vizinhos aproximados em vez de exatos para acelerar buscas em grandes volumes,ChromaDB usa índices ANN para buscar rapidamente entre milhares de chunks de política sem comparar um a um
+Busca semântica,"Busca baseada no significado do texto, não em correspondência exata de palavras","Uma pergunta sobre 'taxa do empréstimo' encontra o chunk que fala em '1,49% ao mês' mesmo sem a palavra 'taxa' aparecer"
+Fine-tuning,Reajuste dos pesos de um modelo pré-treinado com dados específicos de um domínio,Seria necessário retreinar o modelo toda vez que uma tarifa do Bytebank mudasse. Por isso não foi escolhido como abordagem principal
+RAG,Retrieval-Augmented Generation: técnica que busca contexto externo antes de gerar a resposta,"O chatbot do Bytebank usa RAG para responder sobre políticas sem precisar retreinar o modelo a cada atualização de regra"

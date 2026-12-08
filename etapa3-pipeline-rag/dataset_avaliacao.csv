@@ -1,0 +1,9 @@
+id,pergunta,resposta_esperada
+1,Qual o limite de transferência via Pix no período noturno?,R$1.000 por transação entre 20h e 6h; o cliente pode solicitar aumento pelo aplicativo com ativação em 24 horas.
+2,Qual a anuidade do cartão Gold e como ela pode ser isentada?,"R$29,90 mensais, isentável com gastos acima de R$2.000 no mês."
+3,Em quanto tempo um vazamento de dados pessoais deve ser comunicado à ANPD?,"Em até 72 horas, conforme Art. 48 da LGPD."
+4,Qual o prazo para encerrar uma conta corrente?,Até 10 dias úteis pelo aplicativo ou presencialmente.
+5,Quais os limites máximos de cada modalidade de cartão de crédito?,"Silver até R$5.000, Gold até R$20.000 e Platinum até R$80.000."
+6,O que acontece se eu não pagar o valor mínimo da fatura do cartão?,Juros de 14% ao mês mais multa de 2% sobre o saldo devedor.
+7,Quanto tempo tenho para contestar uma transação não reconhecida?,"Até 48 horas pelo aplicativo, com estorno provisório em até 2 dias úteis."
+8,Qual o SLA para um chamado de prioridade crítica no suporte?,Até 4 horas.
