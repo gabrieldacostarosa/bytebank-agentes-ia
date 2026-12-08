@@ -1,74 +1,78 @@
-# Bytebank: Ecossistema de Agentes de IA
+**English** | [Português](README.pt-BR.md)
 
-Projeto voltado à formação de Especialista em IA.
+# Bytebank: AI Agent Ecosystem
 
-## Sobre o projeto
+A project from an AI Specialist learning track.
 
-Montei esse projeto para simular a preparação de um ecossistema de agentes de IA para
-atendimento digital de um banco fictício, o Bytebank. Ele cobre quatro frentes: governança do
-time de IA, arquitetura de um sistema RAG para consulta de políticas internas, um pipeline RAG
-com script de avaliação, e uma arquitetura multiagente com roteamento, protocolos A2A/MCP e
-pontos de Human-in-the-Loop.
+## About
 
-Bancos digitais recebem um volume alto de perguntas repetitivas sobre regras já documentadas,
-como tarifas, prazos e políticas de cartão, mas essas regras mudam com frequência. Esse é
-justamente o cenário em que RAG resolve melhor que fine-tuning, porque a atualização de
-conhecimento não exige retreinar o modelo. E num banco a confiabilidade das respostas
-(rastreabilidade, governança, intervenção humana) importa tanto quanto a automação em si.
+I built this project to simulate the groundwork for an AI agent ecosystem serving the digital
+support channels of Bytebank, a fictional bank. It covers four areas: AI team governance, the
+architecture of a RAG system for querying internal policies, a RAG pipeline with an evaluation
+script, and a multi-agent architecture with routing, A2A/MCP protocols and Human-in-the-Loop
+checkpoints.
 
-## Estrutura do repositório
+Digital banks receive a high volume of repetitive questions about rules that are already
+documented, such as fees, deadlines and card policies, but those rules change often. This is
+where RAG works better than fine-tuning, because updating knowledge does not require retraining
+the model. In banking, answer reliability (traceability, governance, human intervention) also
+matters as much as the automation itself.
+
+The code, documents and sample data are written in Portuguese.
+
+## Repository structure
 
 ```
 bytebank-agentes-ia/
-├── data/politicas_bytebank.csv          (base de políticas, dados fictícios)
-├── etapa1-governanca/                   (time de IA, carreira em Y, princípios éticos)
-├── etapa2-arquitetura-rag/              (diagrama da pipeline, glossário, ADR)
-├── etapa3-pipeline-rag/                 (pipeline RAG em Python + avaliação)
-└── etapa4-multiagente/                  (arquitetura multiagente, protocolos, grafo + Gradio)
+├── data/politicas_bytebank.csv          (policy knowledge base, fictional data)
+├── etapa1-governanca/                   (stage 1: AI team, dual career ladder, ethical principles)
+├── etapa2-arquitetura-rag/              (stage 2: pipeline diagram, glossary, ADR)
+├── etapa3-pipeline-rag/                 (stage 3: RAG pipeline in Python + evaluation)
+└── etapa4-multiagente/                  (stage 4: multi-agent architecture, protocols, graph + Gradio)
 ```
 
-## Como executar
+## Getting started
 
 ```bash
 pip install -r etapa3-pipeline-rag/requirements.txt
 
-# Indexa as políticas e testa o retriever (roda sem chave de API)
+# Index the policies and test the retriever (no API key needed)
 python etapa3-pipeline-rag/rag_pipeline.py
 
-# Interface multiagente (requer GOOGLE_API_KEY ou OPENAI_API_KEY)
+# Multi-agent interface (requires GOOGLE_API_KEY or OPENAI_API_KEY)
 python etapa4-multiagente/app_gradio.py
 ```
 
-## Tecnologias utilizadas
+## Tech stack
 
 Python, LangChain, LangGraph, ChromaDB, HuggingFace Embeddings, Gradio, Mermaid/draw.io,
 Google Sheets, Markdown.
 
-## Desafios enfrentados
+## Challenges
 
-Equilibrar o tamanho dos chunks com a coesão semântica das políticas foi um ponto de atenção,
-porque regras interligadas (como a anuidade de um cartão e o critério de isenção dela) não podem
-ficar separadas em chunks diferentes sem contexto. Também foi necessário separar com clareza os
-dados públicos dos dados internos nos metadados, para permitir que o RAG não exponha a um cliente final
-uma regra que deveria ficar restrita a colaboradores. Por fim, desenhar os pontos de
-Human-in-the-Loop exigiu cuidado para não transformar o sistema num fluxo totalmente manual: a
-intervenção humana ficou reservada às decisões de maior risco, como aprovação de crédito e
-contestação de fraude.
+Balancing chunk size against the semantic cohesion of the policies needed attention, because
+related rules (such as a card's annual fee and the condition for waiving it) cannot be split
+into separate chunks without context. Public and internal data also had to be clearly separated
+in the metadata, so that the RAG system can avoid exposing staff-only rules to customers.
+Finally, designing the Human-in-the-Loop checkpoints required care not to turn the system into a
+fully manual flow: human intervention is reserved for the highest-risk decisions, such as credit
+approval and fraud disputes.
 
-## Principais aprendizados
+## Key takeaways
 
-RAG resolve o problema de atualização de conhecimento em domínios regulados sem o custo e a
-rigidez do fine-tuning, desde que venha acompanhado de uma boa estratégia de metadados e
-re-ranking. E arquiteturas multiagente só escalam de verdade quando os protocolos de comunicação
-são explícitos: A2A entre os agentes, MCP para ferramentas e recursos. Sem isso, o sistema tende
-a voltar a se comportar como um agente monolítico disfarçado de vários.
+RAG solves the knowledge update problem in regulated domains without the cost and rigidity of
+fine-tuning, as long as it comes with a sound metadata and re-ranking strategy. Multi-agent
+architectures only scale when communication protocols are explicit: A2A between agents, MCP for
+tools and resources. Without that, the system tends to behave like a monolithic agent disguised
+as several.
 
-## Próximos passos
+## Next steps
 
-Ainda falta conectar o pipeline a um LLM real (Gemini ou GPT) e rodar a avaliação completa do
-dataset_avaliacao.csv, além de implementar no retriever o filtro por nível de acesso. Também pretendo publicar o diagrama de arquitetura como imagem exportada
-e atualizar este README com screenshots do protótipo em Gradio.
+The pipeline still needs to be connected to a real LLM (Gemini or GPT) to run the full
+evaluation on dataset_avaliacao.csv, and the retriever still needs an access-level filter. I also
+plan to publish the architecture diagram as an exported image and add screenshots of the Gradio
+prototype to this README.
 
-## Autoria
+## Author
 
 [Gabriel da Costa Rosa](https://github.com/gabrieldacostarosa)
