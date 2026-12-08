@@ -35,7 +35,8 @@ def rodar_avaliacao(llm):
     acertos_sem_rag = 0
 
     for _, row in df.iterrows():
-        comparacao = comparar_com_sem_rag(llm, vector_store, row["pergunta"])
+        # o dataset inclui perguntas sobre regras internas, então avalia como colaborador
+        comparacao = comparar_com_sem_rag(llm, vector_store, row["pergunta"], nivel_acesso="interno")
         correto_com_rag = julgar_resposta(llm, row["pergunta"], row["resposta_esperada"], comparacao["resposta_com_rag"])
         correto_sem_rag = julgar_resposta(llm, row["pergunta"], row["resposta_esperada"], comparacao["resposta_sem_rag"])
 

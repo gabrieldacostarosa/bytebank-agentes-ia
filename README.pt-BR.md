@@ -51,8 +51,8 @@ Google Sheets, Markdown.
 Equilibrar o tamanho dos chunks com a coesão semântica das políticas foi um ponto de atenção,
 porque regras interligadas (como a anuidade de um cartão e o critério de isenção dela) não podem
 ficar separadas em chunks diferentes sem contexto. Também foi necessário separar com clareza os
-dados públicos dos dados internos nos metadados, para permitir que o RAG não exponha a um cliente final
-uma regra que deveria ficar restrita a colaboradores. Por fim, desenhar os pontos de
+dados públicos dos dados internos nos metadados, para que o retriever, que filtra por nível de acesso e usa o público como padrão,
+não exponha a um cliente final uma regra restrita a colaboradores. Por fim, desenhar os pontos de
 Human-in-the-Loop exigiu cuidado para não transformar o sistema num fluxo totalmente manual: a
 intervenção humana ficou reservada às decisões de maior risco, como aprovação de crédito e
 contestação de fraude.
@@ -68,7 +68,7 @@ a voltar a se comportar como um agente monolítico disfarçado de vários.
 ## Próximos passos
 
 Ainda falta conectar o pipeline a um LLM real (Gemini ou GPT) e rodar a avaliação completa do
-dataset_avaliacao.csv, além de implementar no retriever o filtro por nível de acesso. Também pretendo publicar o diagrama de arquitetura como imagem exportada
+dataset_avaliacao.csv. Também pretendo publicar o diagrama de arquitetura como imagem exportada
 e atualizar este README com screenshots do protótipo em Gradio.
 
 ## Autoria

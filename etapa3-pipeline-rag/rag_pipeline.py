@@ -70,6 +70,8 @@ def construir_vector_store(chunks: list[Document]) -> Chroma:
         documents=chunks,
         embedding=embeddings,
         persist_directory=PERSIST_DIR,
+        # ids estáveis evitam chunks duplicados quando o script roda mais de uma vez
+        ids=[f"{chunk.metadata['id']}-{posicao}" for posicao, chunk in enumerate(chunks)],
     )
     return vector_store
 
@@ -81,8 +83,20 @@ PERGUNTAS_TESTE = [
 ]
 
 
-def testar_retriever(vector_store: Chroma):
-    retriever = vector_store.as_retriever(search_type="similarity", search_kwargs={"k": 4})
+def criar_retriever(vector_store: Chroma, k: int, nivel_acesso: str = "publico"):
+    """Só quem é "interno" (colaborador autenticado) enxerga a base inteira.
+
+    Qualquer outro valor cai no filtro público. O nível deve vir da autenticação,
+    nunca do texto digitado pelo usuário.
+    """
+    search_kwargs = {"k": k}
+    if nivel_acesso != "interno":
+        search_kwargs["filter"] = {"nivel_acesso": "publico"}
+    return vector_store.as_retriever(search_type="similarity", search_kwargs=search_kwargs)
+
+
+def testar_retriever(vector_store: Chroma, nivel_acesso: str = "publico"):
+    retriever = criar_retriever(vector_store, k=4, nivel_acesso=nivel_acesso)
     for pergunta in PERGUNTAS_TESTE:
         print(f"\n=== Pergunta: {pergunta} ===")
         resultados = retriever.invoke(pergunta)
@@ -91,8 +105,8 @@ def testar_retriever(vector_store: Chroma):
                   f"(nivel_acesso={doc.metadata['nivel_acesso']}): {doc.page_content[:120]}...")
 
 
-def rag_com_reranking(vector_store: Chroma, llm, pergunta: str) -> dict:
-    retriever = vector_store.as_retriever(search_type="similarity", search_kwargs={"k": 8})
+def rag_com_reranking(vector_store: Chroma, llm, pergunta: str, nivel_acesso: str = "publico") -> dict:
+    retriever = criar_retriever(vector_store, k=8, nivel_acesso=nivel_acesso)
     candidatos = retriever.invoke(pergunta)
 
     prompt_rerank = ChatPromptTemplate.from_template(
@@ -134,9 +148,9 @@ def rag_com_reranking(vector_store: Chroma, llm, pergunta: str) -> dict:
     }
 
 
-def comparar_com_sem_rag(llm, vector_store: Chroma, pergunta: str) -> dict:
+def comparar_com_sem_rag(llm, vector_store: Chroma, pergunta: str, nivel_acesso: str = "publico") -> dict:
     sem_rag = llm.invoke(f"Responda à pergunta do cliente sobre o Bytebank: {pergunta}")
-    com_rag = rag_com_reranking(vector_store, llm, pergunta)
+    com_rag = rag_com_reranking(vector_store, llm, pergunta, nivel_acesso)
     return {
         "pergunta": pergunta,
         "resposta_sem_rag": sem_rag.content if hasattr(sem_rag, "content") else str(sem_rag),

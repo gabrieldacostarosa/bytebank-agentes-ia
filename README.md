@@ -58,7 +58,8 @@ Google Sheets, Markdown.
 Balancing chunk size against the semantic cohesion of the policies needed attention, because
 related rules (such as a card's annual fee and the condition for waiving it) cannot be split
 into separate chunks without context. Public and internal data also had to be clearly separated
-in the metadata, so that the RAG system can avoid exposing staff-only rules to customers.
+in the metadata, so that the retriever, which filters by access level and defaults to public, does not expose
+staff-only rules to customers.
 Finally, designing the Human-in-the-Loop checkpoints required care not to turn the system into a
 fully manual flow: human intervention is reserved for the highest-risk decisions, such as credit
 approval and fraud disputes.
@@ -74,7 +75,7 @@ as several.
 ## Next steps
 
 The pipeline still needs to be connected to a real LLM (Gemini or GPT) to run the full
-evaluation on dataset_avaliacao.csv, and the retriever still needs an access-level filter. I also
+evaluation on dataset_avaliacao.csv. I also
 plan to publish the architecture diagram as an exported image and add screenshots of the Gradio
 prototype to this README.
 
